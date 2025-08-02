@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: service_name=userservice
+  namespace: service_name=userservice
+  labels:
+    app: service_name=userservice
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "SERVICE_PORT=8002"
+    prometheus.io/path: "/metrics"
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: SERVICE_PORT=8002
+    protocol: TCP
+    name: http
+  selector:
+    app: service_name=userservice
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service_name=userservice-headless
+  namespace: service_name=userservice
+  labels:
+    app: service_name=userservice
+spec:
+  type: ClusterIP
+  clusterIP: None
+  ports:
+  - port: SERVICE_PORT=8002
+    targetPort: SERVICE_PORT=8002
+    protocol: TCP
+    name: http
+  selector:
+    app: service_name=userservice
